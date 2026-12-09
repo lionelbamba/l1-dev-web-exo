@@ -1,0 +1,35 @@
+reponses.txt
+
+1. Différence entre dossier de travail, zone de préparation et historique ?
+
+Ces trois zones correspondent aux trois étapes du cycle de vie d'une modification :
+
+- Dossier de travail (working directory) : c'est le dossier visible sur mon ordinateur, où je crée et modifie mes fichiers. Git y repère les changements mais ne les enregistre pas encore.
+- Zone de préparation (staging area) : on y place, avec git add, uniquement les modifications que l'on veut inclure dans le prochain enregistrement. Cela permet de découper son travail en commits cohérents plutôt que de tout enregistrer d'un bloc.
+- Historique (dépôt local) : avec git commit, les modifications préparées deviennent un instantané durable, identifié par un numéro unique (hash). Je peux consulter ou restaurer n'importe quel instantané à tout moment.
+
+2. À quoi sert git status avant et après un git add ?
+
+git status donne l'état exact du dépôt à un instant donné :
+
+- Avant git add : il liste les fichiers non suivis (untracked, nouveaux pour Git) et les fichiers modifiés mais non préparés (Changes not staged for commit).
+- Après git add : ces fichiers apparaissent sous Changes to be committed, ce qui confirme qu'ils sont dans la zone de préparation.
+
+C'est un réflexe utile avant chaque git commit : on vérifie qu'on n'a rien oublié et qu'on n'inclut pas de fichier non voulu.
+
+3. Pourquoi écrire un message clair après -m ?
+
+Le message accompagne le commit et explique ce qui a été fait et pourquoi*. Un bon message :
+
+- facilite la lecture de l'historique avec git log ;
+- permet de retrouver rapidement une modification précise ;
+- aide les collègues à comprendre ce que chaque commit change, ce qui est essentiel en équipe.
+
+Un message comme « modif » n'apporte aucune information, alors que « Ajout de la page de présentation » est immédiatement compréhensible. On rédige généralement le message de façon courte, à l'infinitif ou au passé, en décrivant l'intention du changement.
+
+4. Différence entre Git et GitHub ?
+
+- Git est un logiciel de gestion de versions, installé sur mon ordinateur. Il fonctionne en local, sans connexion internet, et suit l'évolution du projet.
+- GitHub est un service en ligne qui héberge des dépôts Git à distance. Il permet de sauvegarder son code, de le partager et de collaborer (par exemple avec les pull requests et les issues).
+
+Git fonctionne très bien sans GitHub, mais GitHub repose entièrement sur Git. D'autres services similaires existent, comme GitLab ou Bitbucket.
